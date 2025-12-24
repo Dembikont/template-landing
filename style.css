@@ -1,9 +1,11 @@
 * {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 body {
+    position: relative;
     font-family: Roboto;
     line-height: 24px;
 }
@@ -190,7 +192,7 @@ li {
 
 .feature__card {
     display: flex;
-    width: 416px;
+    width: 100%;
 }
 
 .feature__card-img {
@@ -311,7 +313,7 @@ li {
     border: 1px solid rgba(0, 0, 0, 0.16);
     background: #000;
     width: 416px;
-    height: 452px;
+    height: 100%;
     overflow: hidden;
     position: relative;
 }
@@ -443,4 +445,199 @@ li {
 
 .footer__contact {
 
+}
+.burger-menu {
+    position: relative;
+    
+    display: none;
+
+    width: 50px;
+    height: 50px;
+    background-color: transparent;
+    border: none;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+.burger-menu span {
+    content: "";
+
+    background: #ffffff;
+
+    position: absolute;
+    width: 40px;
+    height: 3px;
+    left: 5px;
+}
+.burger-menu span:nth-child(1) {
+    transform: translateY(-10px);
+}
+.burger-menu span:nth-child(3) {
+    transform: translateY(10px);
+}
+
+.header.open .burger-menu span:nth-child(1) {transform: rotate(45deg); translate: (10px, 10px);}
+.header.open .burger-menu span:nth-child(2) {opacity: 0;}
+.header.open .burger-menu span:nth-child(3) {transform: rotate(-45deg); translate: (10px, -10px);}
+
+@media (max-width: 320px) {
+    .container {
+        max-width: 288px;
+    }
+    .burger-menu {
+        display: block;
+        margin-left: -20px;
+    }
+    .container {
+        max-width: 288px;
+    }
+    .header.open .content-wrapper {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+    }
+    .header__nav {
+        position: absolute;
+        top: -300%;
+        left: 0;
+        width: 100%;
+        background: #000000;
+        padding: 30px 20px 20px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        transition: top 0.3s ease;
+    }
+    .header.open .header__nav {
+        top: 100%;
+    }
+
+    .button {
+        padding-block: 12px;
+        width: 100%;
+    }
+
+    .hero__container { 
+        padding: 100px 0;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero__title {
+        font-size: 48px;
+        line-height: normal;
+    }
+    
+    .hero__actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .button_primary,
+    .button_secondary {
+        font-size: 16px;
+    }
+
+    .hero__visual {
+        display: none;
+    }
+
+    .feature__cards {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .feature__card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .feature__card-content {
+        margin-left: 0;
+        margin-block: 10px;
+    }
+    .feature__card-img {
+        width: 32px;
+        height: 32px;
+        padding: 9px;
+    }
+
+    .quote__img {
+        width: 50px;
+        height: 10px;
+    }
+
+    .quote__text {
+        font-size: 20px;
+        line-height: 140%;
+    }
+
+    .quote__author-name {
+        font-size: 16px;
+    }
+
+    .quote__author-position {
+        font-size: 14px;
+    }
+
+    .landing-page__title {
+        text-align: center;       
+    }
+    
+    .landing-page__cards {
+        grid-template-columns: 1fr;
+    }
+
+    .landing-page__card {
+        width: 100%;
+        height: auto;
+    }
+    .landing-page__card-img {
+        width: 100%;
+        height: auto;
+    }
+    .landing-page__card-title-wrapper {
+        height: auto;
+    }
+    
+    .landing-page__card-title {
+        font-size: 18px;
+        padding: 16px;
+        text-align: center;
+    }
+
+    .footer__container {
+        position: relative;
+    }
+
+    .footer__top, 
+    .footer__middle,
+    .footer__bottom {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .footer__bottom {
+        border-top: none;
+    }
+
+    .footer__logo {
+        position: absolute;
+        top: -30px;
+        left: 20px;
+    }
+    .footer__button {
+        margin-top: 60px;
+    }
+    .footer__nav-list {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        margin-bottom: 32px;
+    }
+
+    .footer__info-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        margin-bottom: 32px;
+    }
+    
 }
